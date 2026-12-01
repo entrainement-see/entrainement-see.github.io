@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Entraînement S.E.E. — Voir sans les yeux</title>
+  <meta name="description" content="S.E.E. – Outil d'entraînement sensoriel et cognitif. Discriminations de couleurs, formes, lettres, mots et chiffres. Modes Solo, Expert, Multijoueur local et en ligne." />
+  <style>
+    :root {
+      --bg: #03060f;
+      --card: rgba(12, 18, 36, 0.85);
+      --cyan: #00e5ff;
+      --blue: #2979ff;
+      --violet: #d500f9;
+      --gold: #ffd740;
+      --text: #eef4ff;
+      --muted: #8b9bb4;
+      --disabled: #555e70;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 90% 50% at 15% -5%, rgba(41, 121, 255, 0.18), transparent 55%),
+        radial-gradient(ellipse 70% 45% at 85% 5%, rgba(213, 0, 249, 0.12), transparent 50%),
+        radial-gradient(ellipse 50% 35% at 50% 100%, rgba(0, 229, 255, 0.06), transparent 45%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 1.2rem 4rem;
+    }
+
+    /* Banner */
+    .banner-wrap {
+      width: 100%;
+      max-width: 960px;
+      margin: 1.5rem auto 0;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 0 40px rgba(0, 180, 255, 0.25), 0 12px 40px rgba(0,0,0,0.55);
+      border: 1px solid rgba(0, 229, 255, 0.22);
+    }
+    .banner-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 2rem 1rem 1.8rem;
+    }
+    .hero h1 {
+      font-size: 1.7rem;
+      font-weight: 700;
+      margin-bottom: 0.55rem;
+      color: #fff;
+    }
+    .hero p {
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto 1.7rem;
+      font-size: 1.06rem;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.95rem 1.9rem;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      text-decoration: none;
+      border: none;
+      cursor: default;
+      transition: none;
+    }
+    .btn-disabled {
+      background: linear-gradient(135deg, #3a4255, #2c3344);
+      color: var(--disabled);
+      box-shadow: none;
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    /* Sections */
+    section { margin-bottom: 3rem; }
+
+    h2 {
+      font-size: 1.4rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      color: #fff;
+    }
+    h2::before {
+      content: "";
+      width: 5px;
+      height: 1.2em;
+      border-radius: 3px;
+      background: linear-gradient(to bottom, var(--cyan), var(--violet));
+      flex-shrink: 0;
+    }
+
+    /* Features */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.1rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px;
+      padding: 1.3rem 1.1rem;
+      text-align: center;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      backdrop-filter: blur(10px);
+    }
+    .card:hover {
+      border-color: rgba(0, 229, 255, 0.3);
+      box-shadow: 0 0 20px rgba(0, 229, 255, 0.2);
+    }
+    .card img.icon {
+      width: 72px;
+      height: 72px;
+      object-fit: contain;
+      margin-bottom: 0.7rem;
+      filter: drop-shadow(0 0 8px rgba(0,0,0,0.4));
+    }
+    .card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.35rem;
+      color: #fff;
+    }
+    .card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* Modes */
+    .modes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.15rem;
+    }
+    .mode-card {
+      background: linear-gradient(160deg, rgba(14, 22, 42, 0.95), rgba(8, 13, 28, 0.98));
+      border-radius: 18px;
+      padding: 1.45rem;
+      border: 1px solid rgba(255,255,255,0.07);
+      position: relative;
+      overflow: hidden;
+    }
+    .mode-card::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--cyan), var(--violet));
+    }
+    .mode-card.expert::after {
+      background: linear-gradient(90deg, var(--gold), #ff9100);
+    }
+    .mode-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.3rem;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      margin-bottom: 0.6rem;
+      text-transform: uppercase;
+    }
+    .badge-solo { background: rgba(0, 229, 255, 0.15); color: var(--cyan); }
+    .badge-expert { background: rgba(255, 215, 64, 0.18); color: var(--gold); }
+    .badge-multi { background: rgba(213, 0, 249, 0.15); color: #e040fb; }
+
+    ul.clean {
+      list-style: none;
+      margin-top: 0.6rem;
+    }
+    ul.clean li {
+      padding: 0.3rem 0;
+      padding-left: 1.3rem;
+      position: relative;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+    ul.clean li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--cyan);
+      font-weight: bold;
+    }
+
+    /* Status */
+    .status-card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px;
+      padding: 1.4rem 1.5rem;
+      max-width: 720px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2.2rem 0 1rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      margin-top: 1.5rem;
+    }
+    footer a { color: var(--cyan); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 1.35rem; }
+      .banner-wrap { border-radius: 12px; margin-top: 1rem; }
+      .card img.icon { width: 60px; height: 60px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- BANNIÈRE -->
+    <div class="banner-wrap">
+      <img src="see-banner.png" alt="Entraînement S.E.E. — Voir sans les yeux" />
+    </div>
+
+    <!-- HERO -->
+    <div class="hero">
+      <h1>Outil d’entraînement sensoriel & cognitif</h1>
+      <p>
+        Discriminations de couleurs, formes, lettres, mots et chiffres.<br>
+        Développez l’attention, la mémoire et la perception visuelle.
+      </p>
+
+      <div class="btn-row">
+        <span class="btn btn-disabled">⬇ Télécharger le jeu</span>
+        <span class="btn btn-disabled">▶ Jouer en ligne</span>
+      </div>
+    </div>
+
+    <!-- FONCTIONNALITÉS -->
+    <section>
+      <h2>Ce que propose S.E.E.</h2>
+      <div class="features">
+        <div class="card">
+          <img class="icon" src="icon-palette.png" alt="Couleurs" />
+          <h3>Couleurs</h3>
+          <p>20 couleurs. Modes Aléatoire I, II et III pour renouveler les défis à chaque manche.</p>
+        </div>
+        <div class="card">
+          <img class="icon" src="icon-shapes.png" alt="Formes" />
+          <h3>Formes</h3>
+          <p>Cercle, carré, triangle, étoile, cœur, pentagone… en version pleine ou ouverte.</p>
+        </div>
+        <div class="card">
+          <img class="icon" src="icon-abc.png" alt="Lettres & Mots" />
+          <h3>Lettres & Mots</h3>
+          <p>Discrimination fine des lettres et des mots proches (FR / EN / ES).</p>
+        </div>
+        <div class="card">
+          <img class="icon" src="icon-notes.png" alt="Chiffres" />
+          <h3>Chiffres</h3>
+          <p>Reconnaissance et discrimination des chiffres pour renforcer les bases numériques.</p>
+        </div>
+        <div class="card">
+          <img class="icon" src="icon-defi.png" alt="Mode Défi" />
+          <h3>Mode Défi</h3>
+          <p>Exercices ciblés de discrimination visuelle (couleurs, lettres, formes et combinés).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODES -->
+    <section>
+      <h2>Modes de jeu</h2>
+      <div class="modes">
+        <div class="mode-card">
+          <span class="badge badge-solo">Solo</span>
+          <h3>Mode Solo</h3>
+          <p style="color:var(--muted);font-size:0.93rem;margin-bottom:0.45rem;">Entièrement paramétrable</p>
+          <ul class="clean">
+            <li>Réglages complets de difficulté</li>
+            <li>Tableau de statistiques et progression</li>
+            <li>Plus de 645 audios par langue (FR, EN, ES)</li>
+            <li>Aléatoire des couleurs I / II / III</li>
+          </ul>
+        </div>
+
+        <div class="mode-card expert">
+          <span class="badge badge-expert">Expert</span>
+          <h3>Mode Expert</h3>
+          <p style="color:var(--muted);font-size:0.93rem;margin-bottom:0.45rem;">Pour aller plus loin</p>
+          <ul class="clean">
+            <li>Couleurs, Formes, Lettres, Mots, Chiffres</li>
+            <li>Aléatoire I → II → III</li>
+            <li>Mode Défi (en préparation)</li>
+          </ul>
+        </div>
+
+        <div class="mode-card">
+          <span class="badge badge-multi">Multijoueur</span>
+          <h3>Multijoueur</h3>
+          <p style="color:var(--muted);font-size:0.93rem;margin-bottom:0.45rem;">Local et en ligne</p>
+          <ul class="clean">
+            <li>Multijoueur local (même appareil)</li>
+            <li>Salon en ligne synchronisé</li>
+            <li>Même séquence pour tous</li>
+            <li>Aléatoire (éléments)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ÉTAT DU PROJET -->
+    <section>
+      <h2>État du projet</h2>
+      <div class="status-card">
+        <ul class="clean">
+          <li><strong style="color:#69f0ae">Réalisé</strong> — Aléatoire III, notice multilingue (FR/EN/ES), renommé, Multijoueur local et en ligne</li>
+          <li><strong style="color:var(--gold)">En cours</strong> — Mode Défi, améliorations audio et navigation, et rajout de fonctions dans le Multi</li>
+          <li><strong style="color:var(--muted)">À venir</strong> — Version Android, Windows et Linux, vérifications de mise à jour automatiques</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      <p>
+        Entraînement S.E.E. — Voir sans les yeux<br>
+        <a href="https://github.com/juj46" target="_blank" rel="noopener">github.com/juj46</a>
+      </p>
+    </footer>
+  </div>
+</body>
+</html>

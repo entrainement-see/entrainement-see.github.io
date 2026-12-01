@@ -104,12 +104,18 @@
       box-shadow: inset 0 0 45px rgba(0, 234, 255, 0.07);
     }
 
+    .banner-wrap picture {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
     .banner-wrap img {
       display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 48%;
+      object-position: center center;
     }
 
     .hero {
@@ -246,8 +252,8 @@
     }
 
     .card img.icon {
-      width: 112px;
-      height: 112px;
+      width: 168px;
+      height: 168px;
       object-fit: contain;
       margin-bottom: 0.85rem;
       filter:
@@ -462,15 +468,15 @@
 
     /* Mise à l'échelle ordinateur et tablette */
     @media (min-width: 1000px) {
-      .banner-wrap { height: clamp(230px, 20vw, 340px); }
+      .banner-wrap { height: clamp(190px, 18.5vw, 300px); }
       .hero { padding-top: 1.65rem; padding-bottom: 1.8rem; }
       .features { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.25rem; }
       .card { padding: 1.8rem 1rem 1.65rem; min-height: 300px; }
       .card img.icon {
         display: block;
-        width: 170px;
-        height: 170px;
-        max-width: 90%;
+        width: 255px;
+        height: 255px;
+        max-width: 100%;
         margin: 0 auto 1.15rem;
         object-fit: contain;
       }
@@ -479,8 +485,8 @@
 
     @media (min-width: 601px) and (max-width: 999px) {
       .container { padding-left: 1.15rem; padding-right: 1.15rem; }
-      .banner-wrap { height: clamp(220px, 29vw, 290px); }
-      .card img.icon { width: 132px; height: 132px; max-width: 90%; margin: 0 auto 1rem; }
+      .banner-wrap { height: clamp(190px, 27vw, 260px); }
+      .card img.icon { width: 198px; height: 198px; max-width: 100%; margin: 0 auto 1rem; }
     }
 
     @media (max-width: 600px) {
@@ -493,7 +499,7 @@
       .hero h1 { font-size: 1.45rem; }
       .hero p { font-size: .96rem; }
       .btn { width: 100%; min-width: 0; }
-      .card img.icon { width: 66px; height: 66px; }
+      .card img.icon { width: 99px; height: 99px; }
       .features, .modes { grid-template-columns: 1fr; }
       .social-btn { padding: 0.65rem 1.1rem; font-size: 0.9rem; }
     }
@@ -508,7 +514,10 @@
   <div class="container">
 
     <div class="banner-wrap">
-      <img src="see-banner-panoramique.png" alt="Entraînement S.E.E. — Voir sans les yeux" />
+      <picture>
+        <source media="(max-width: 600px)" srcset="see-banner-panoramique.png" />
+        <img src="see-banner-panoramique-PC.png" alt="Entraînement S.E.E. — Voir sans les yeux" />
+      </picture>
     </div>
 
     <div class="hero">

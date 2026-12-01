@@ -465,15 +465,22 @@
       .banner-wrap { height: clamp(230px, 20vw, 340px); }
       .hero { padding-top: 1.65rem; padding-bottom: 1.8rem; }
       .features { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.25rem; }
-      .card { padding: 1.55rem 1rem 1.45rem; }
-      .card img.icon { width: 118px; height: 118px; }
+      .card { padding: 1.8rem 1rem 1.65rem; min-height: 300px; }
+      .card img.icon {
+        display: block;
+        width: 170px;
+        height: 170px;
+        max-width: 90%;
+        margin: 0 auto 1.15rem;
+        object-fit: contain;
+      }
       .modes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
 
     @media (min-width: 601px) and (max-width: 999px) {
       .container { padding-left: 1.15rem; padding-right: 1.15rem; }
       .banner-wrap { height: clamp(220px, 29vw, 290px); }
-      .card img.icon { width: 96px; height: 96px; }
+      .card img.icon { width: 132px; height: 132px; max-width: 90%; margin: 0 auto 1rem; }
     }
 
     @media (max-width: 600px) {

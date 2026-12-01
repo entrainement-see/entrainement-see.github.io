@@ -468,6 +468,393 @@
       html { scroll-behavior: auto; }
       .card, .social-btn, .social-btn svg { transition: none; }
     }
+
+    /* =========================================================
+       REFONTE GRAPHIQUE S.E.E. — responsive + identité néon
+       Structure/contenu conservés ; refonte principalement CSS.
+       ========================================================= */
+
+    :root {
+      --bg: #02040d;
+      --bg-deep: #060b1b;
+      --panel: rgba(8, 15, 36, 0.88);
+      --panel-strong: rgba(10, 19, 47, 0.96);
+      --cyan: #00eaff;
+      --blue: #287cff;
+      --violet: #b94cff;
+      --magenta: #f22cff;
+      --gold: #ffd84d;
+      --gold-deep: #ff9f1c;
+      --text: #f4f8ff;
+      --muted: #9eacc6;
+      --line: rgba(70, 190, 255, 0.30);
+    }
+
+    html, body { width: 100%; }
+    body {
+      background:
+        radial-gradient(900px 500px at 50% -12%, rgba(35,115,255,.24), transparent 68%),
+        radial-gradient(620px 420px at 0% 12%, rgba(0,234,255,.13), transparent 70%),
+        radial-gradient(620px 460px at 100% 18%, rgba(242,44,255,.12), transparent 70%),
+        linear-gradient(180deg, #02040d 0%, #05091a 48%, #02040b 100%);
+    }
+
+    body::before {
+      background:
+        radial-gradient(ellipse 75% 45% at 12% 0%, rgba(40,124,255,.24), transparent 62%),
+        radial-gradient(ellipse 65% 42% at 88% 4%, rgba(242,44,255,.16), transparent 60%),
+        radial-gradient(ellipse 55% 40% at 50% 100%, rgba(0,234,255,.09), transparent 60%);
+    }
+
+    .container {
+      max-width: 1280px;
+      padding: 0 clamp(.9rem, 3vw, 2rem) 5rem;
+    }
+
+    /* Bandeau : largeur fluide, ratio naturel conservé, cadre harmonisé. */
+    .banner-wrap {
+      width: min(100%, 1120px);
+      margin: clamp(.9rem, 3vw, 1.8rem) auto 0;
+      border-radius: clamp(14px, 2vw, 24px);
+      border: 1px solid rgba(0,234,255,.52);
+      background: linear-gradient(145deg, rgba(7,18,42,.96), rgba(4,8,22,.96));
+      box-shadow:
+        0 0 22px rgba(0,234,255,.22),
+        0 0 70px rgba(41,121,255,.14),
+        0 24px 80px rgba(0,0,0,.62),
+        inset 0 1px 0 rgba(255,255,255,.08);
+    }
+
+    .banner-wrap img {
+      width: 100%;
+      height: auto;
+      max-height: 360px;
+      object-fit: contain;
+      object-position: center;
+    }
+
+    .hero {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: clamp(2rem, 5vw, 3.8rem) 1rem clamp(2rem, 4vw, 3rem);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.7rem, 4vw, 2.8rem);
+      line-height: 1.12;
+      letter-spacing: .015em;
+      text-shadow:
+        0 0 14px rgba(0,234,255,.48),
+        0 0 34px rgba(41,121,255,.24),
+        0 3px 20px rgba(0,0,0,.65);
+    }
+
+    .hero p {
+      max-width: 760px;
+      font-size: clamp(.96rem, 1.8vw, 1.08rem);
+      line-height: 1.7;
+      color: #b5c2da;
+    }
+
+    .btn-row {
+      gap: clamp(.7rem, 2vw, 1.1rem);
+    }
+
+    .btn {
+      min-width: clamp(170px, 22vw, 220px);
+      min-height: 54px;
+      border-radius: 15px;
+      padding: .9rem 1.5rem;
+      background: linear-gradient(180deg, rgba(31,52,94,.96), rgba(10,19,43,.98));
+      border: 1px solid rgba(0,234,255,.30);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.12),
+        inset 0 -9px 18px rgba(0,0,0,.22),
+        0 6px 0 rgba(2,5,16,.85),
+        0 0 24px rgba(0,234,255,.08);
+    }
+
+    section {
+      margin-bottom: clamp(2.8rem, 6vw, 4.8rem);
+    }
+
+    h2 {
+      font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+      margin-bottom: clamp(1.2rem, 3vw, 1.7rem);
+    }
+
+    /* Cartes des disciplines : icônes nettement plus grandes. */
+    .features {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: clamp(.8rem, 1.5vw, 1.25rem);
+    }
+
+    .card {
+      min-width: 0;
+      min-height: 285px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: clamp(1.15rem, 2vw, 1.7rem) clamp(.8rem, 1.5vw, 1.25rem);
+      border-radius: 20px;
+      border: 1px solid rgba(85,190,255,.24);
+      background:
+        linear-gradient(150deg, rgba(15,29,61,.96), rgba(5,10,26,.94));
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.055),
+        0 14px 40px rgba(0,0,0,.30),
+        0 0 22px rgba(0,234,255,.035);
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      left: 12%;
+      right: 12%;
+      top: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--cyan), var(--violet), transparent);
+      box-shadow: 0 0 13px rgba(0,234,255,.55);
+    }
+
+    .card:hover {
+      transform: translateY(-7px);
+      border-color: rgba(0,234,255,.55);
+      box-shadow:
+        0 0 34px rgba(0,234,255,.17),
+        0 20px 48px rgba(0,0,0,.42);
+    }
+
+    .card img.icon {
+      width: clamp(92px, 8vw, 122px);
+      height: clamp(92px, 8vw, 122px);
+      margin: .15rem auto 1rem;
+      object-fit: contain;
+      filter:
+        drop-shadow(0 0 10px rgba(0,234,255,.42))
+        drop-shadow(0 10px 20px rgba(0,0,0,.52));
+    }
+
+    .card h3 {
+      font-size: clamp(1.05rem, 1.8vw, 1.22rem);
+      margin-bottom: .45rem;
+      text-shadow: 0 0 13px rgba(0,234,255,.16);
+    }
+
+    .card p {
+      font-size: clamp(.84rem, 1.2vw, .94rem);
+      line-height: 1.55;
+    }
+
+    /* Modes : trois panneaux équilibrés sur ordinateur. */
+    .modes {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(.9rem, 1.8vw, 1.35rem);
+    }
+
+    .mode-card {
+      min-height: 255px;
+      padding: clamp(1.2rem, 2.2vw, 1.7rem);
+      border-radius: 20px;
+      border-color: rgba(90,190,255,.23);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.045),
+        0 16px 42px rgba(0,0,0,.30);
+      transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+    }
+
+    .mode-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(0,234,255,.42);
+      box-shadow:
+        0 0 30px rgba(0,234,255,.12),
+        0 20px 50px rgba(0,0,0,.40);
+    }
+
+    .mode-card.expert {
+      border-color: rgba(255,216,77,.30);
+      background:
+        linear-gradient(155deg, rgba(45,34,25,.72), rgba(12,13,28,.97));
+    }
+
+    .badge {
+      padding: .3rem .72rem;
+      border-radius: 8px;
+      box-shadow: 0 0 18px rgba(0,234,255,.13);
+    }
+
+    .status-card {
+      max-width: 100%;
+      border-radius: 20px;
+      padding: clamp(1.15rem, 3vw, 1.8rem) clamp(1rem, 3vw, 1.8rem);
+      border-color: rgba(0,234,255,.23);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.045),
+        0 16px 42px rgba(0,0,0,.30),
+        0 0 26px rgba(0,234,255,.035);
+    }
+
+    /* Pied de page plus net et intégré à l'identité. */
+    footer {
+      padding-top: clamp(2.4rem, 5vw, 3.4rem);
+      margin-top: 1rem;
+    }
+
+    .social-btn {
+      min-height: 44px;
+      border-radius: 13px;
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.07),
+        0 5px 0 rgba(2,5,14,.82),
+        0 0 22px rgba(0,234,255,.06);
+    }
+
+    /* Tablette : 3 disciplines par ligne, puis 2. */
+    @media (max-width: 1000px) {
+      .features {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .card { min-height: 270px; }
+      .card img.icon {
+        width: clamp(90px, 12vw, 112px);
+        height: clamp(90px, 12vw, 112px);
+      }
+    }
+
+    @media (max-width: 760px) {
+      .container {
+        padding-left: .85rem;
+        padding-right: .85rem;
+      }
+
+      .banner-wrap {
+        width: 100%;
+        border-radius: 15px;
+      }
+
+      .banner-wrap img {
+        max-height: none;
+      }
+
+      .hero {
+        padding: 2rem .35rem 1.8rem;
+      }
+
+      .hero h1 {
+        font-size: clamp(1.45rem, 7vw, 2rem);
+      }
+
+      .hero p {
+        font-size: .94rem;
+      }
+
+      .btn {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .features,
+      .modes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .card {
+        min-height: 250px;
+        padding: 1rem .75rem 1.15rem;
+      }
+
+      .card img.icon {
+        width: clamp(82px, 22vw, 105px);
+        height: clamp(82px, 22vw, 105px);
+      }
+
+      .card p {
+        font-size: .84rem;
+      }
+
+      .mode-card {
+        min-height: 0;
+      }
+    }
+
+    /* Téléphone : une colonne, images grandes et bandeau sans déformation. */
+    @media (max-width: 520px) {
+      .container {
+        padding-left: .7rem;
+        padding-right: .7rem;
+      }
+
+      .banner-wrap {
+        margin-top: .75rem;
+        border-radius: 12px;
+      }
+
+      .hero {
+        padding-top: 1.65rem;
+      }
+
+      .hero h1 {
+        font-size: 1.5rem;
+      }
+
+      .hero p {
+        font-size: .9rem;
+        line-height: 1.6;
+      }
+
+      .btn {
+        min-height: 51px;
+      }
+
+      h2 {
+        font-size: 1.25rem;
+      }
+
+      .features,
+      .modes {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        min-height: 0;
+        padding: 1.25rem 1rem 1.35rem;
+      }
+
+      .card img.icon {
+        width: 108px;
+        height: 108px;
+        margin-bottom: .85rem;
+      }
+
+      .card p {
+        max-width: 330px;
+      }
+
+      .mode-card {
+        padding: 1.25rem 1.1rem 1.35rem;
+      }
+
+      footer {
+        padding-bottom: 1.1rem;
+      }
+
+      .social-links {
+        gap: .65rem;
+      }
+
+      .social-btn {
+        flex: 1 1 140px;
+        justify-content: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card, .mode-card, .social-btn, .social-btn svg {
+        transition: none;
+      }
+    }
+
   </style>
 </head>
 <body>

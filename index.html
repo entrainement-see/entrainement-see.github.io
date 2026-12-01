@@ -241,6 +241,19 @@
     footer a { color: var(--cyan); text-decoration: none; }
     footer a:hover { text-decoration: underline; }
 
+    .social-links {
+      display: flex;
+      gap: 1.2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 0.6rem;
+    }
+    .social-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
     @media (max-width: 600px) {
       .hero h1 { font-size: 1.35rem; }
       .banner-wrap { border-radius: 12px; margin-top: 1rem; }
@@ -352,9 +365,12 @@
 
     <footer>
       <p>
-        Entraînement S.E.E. — Voir sans les yeux<br>
-        <a href="https://github.com/entrainement-see" target="_blank" rel="noopener">github.com/entrainement-see</a>
+        Entraînement S.E.E. — Voir sans les yeux
       </p>
+      <div class="social-links">
+        <a href="https://github.com/entrainement-see" target="_blank" rel="noopener">🐙 GitHub</a>
+        <a href="https://www.facebook.com/profile.php?id=61596975120715" target="_blank" rel="noopener">📘 Facebook</a>
+      </div>
     </footer>
   </div>
 </body>

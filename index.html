@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Entraînement S.E.E. — Voir sans les yeux</title>
-<meta name="description" content="Outil d'entraînement sensoriel et cognitif S.E.E.">
+<meta name="description" content="Outil d'entraînement Gratuit et sans Pub S.E.E.">
 <style>
 :root{
  --bg:#02040d; --panel:#071426; --panel2:#0b1c34; --cyan:#00eaff; --blue:#287cff;
@@ -24,6 +24,7 @@ img{max-width:100%;display:block}
 h1{font-size:clamp(25px,3vw,40px);margin:0 0 12px;font-weight:800;text-shadow:0 0 18px rgba(0,234,255,.25)}
 .intro p{margin:6px 0;color:var(--muted);font-size:15px;line-height:1.55}
 .actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:25px}
+.coming-soon{margin:0 auto 10px;text-align:center;color:#ff304f;font-weight:900;font-size:16px;text-transform:none;text-shadow:0 0 10px rgba(255,48,79,.45)}
 .btn{min-width:190px;padding:13px 22px;border-radius:12px;border:1px solid rgba(112,190,255,.45);background:linear-gradient(180deg,#162d4d,#0b172b);color:#eaf8ff;text-decoration:none;font-weight:700;box-shadow:inset 0 1px rgba(255,255,255,.12),0 0 18px rgba(40,124,255,.14),0 7px 0 #050b16;transition:.18s}
 .btn:hover{transform:translateY(-2px);border-color:var(--cyan);box-shadow:inset 0 1px rgba(255,255,255,.16),0 0 24px rgba(0,234,255,.35),0 7px 0 #050b16}
 .btn.gold{border-color:rgba(255,216,77,.55);box-shadow:inset 0 1px rgba(255,255,255,.12),0 0 20px rgba(255,216,77,.12),0 7px 0 #050b16}
@@ -31,15 +32,15 @@ h1{font-size:clamp(25px,3vw,40px);margin:0 0 12px;font-weight:800;text-shadow:0 
 .features{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
 .card{min-width:0;padding:20px 14px 18px;text-align:center;border:1px solid rgba(83,159,235,.25);border-radius:16px;background:linear-gradient(180deg,rgba(10,30,55,.94),rgba(4,14,29,.96));box-shadow:inset 0 1px rgba(255,255,255,.05),0 0 22px rgba(0,128,255,.07),0 10px 24px rgba(0,0,0,.25);transition:.2s}
 .card:hover{transform:translateY(-4px);border-color:rgba(0,234,255,.65);box-shadow:inset 0 1px rgba(255,255,255,.08),0 0 30px rgba(0,234,255,.18),0 12px 28px rgba(0,0,0,.3)}
-.card img{width:clamp(76px,8vw,112px);height:clamp(76px,8vw,112px);object-fit:contain;margin:0 auto 12px;filter:drop-shadow(0 0 12px rgba(0,234,255,.28))}
+.feature-icon{width:clamp(96px,9vw,126px);height:clamp(96px,9vw,126px);display:block;margin:0 auto 12px;filter:drop-shadow(0 0 12px rgba(0,234,255,.28))}
 .card h3{margin:5px 0 0;font-size:17px}.card p{margin:7px 0 0;color:var(--muted);font-size:12px;line-height:1.4}
 .modes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.mode{padding:22px;border-radius:16px;border:1px solid rgba(83,159,235,.25);background:linear-gradient(180deg,#091b33,#050e1d);text-align:center;box-shadow:inset 0 1px rgba(255,255,255,.05),0 0 24px rgba(40,124,255,.06)}
 .mode h3{margin:0 0 8px;font-size:21px}.mode p{color:var(--muted);font-size:14px;line-height:1.5;margin:0}.mode.expert{border-color:rgba(255,216,77,.38);box-shadow:0 0 26px rgba(255,216,77,.08)}
 .status{margin-top:40px;padding:24px;border:1px solid rgba(0,234,255,.18);border-radius:16px;background:rgba(5,16,30,.7);text-align:center}.status p{color:var(--muted);margin:8px 0;line-height:1.5}
 footer{border-top:1px solid rgba(93,145,205,.18);padding:28px 20px 40px;text-align:center;color:#7890aa;font-size:13px}footer a{color:#8edfff;text-decoration:none}footer a:hover{color:white}
 @media(max-width:950px){.features{grid-template-columns:repeat(3,1fr)}.hero-banner img{max-height:260px}.main{padding-top:34px}}
-@media(max-width:650px){.main{width:min(100% - 22px,560px);padding-top:26px}.hero-banner img{max-height:none;width:100%;height:auto}.features{grid-template-columns:repeat(2,1fr);gap:11px}.modes{grid-template-columns:1fr;gap:12px}.card{padding:15px 9px}.card img{width:150px;height:150px}.card h3{font-size:15px}.intro{margin-bottom:30px}.btn{width:100%;min-width:0}.section{margin-top:32px}}
-@media(max-width:390px){.features{grid-template-columns:1fr}.card img{width:150px;height:150px}}
+@media(max-width:650px){.main{width:min(100% - 22px,560px);padding-top:26px}.hero-banner img{max-height:none;width:100%;height:auto}.features{grid-template-columns:repeat(2,1fr);gap:11px}.modes{grid-template-columns:1fr;gap:12px}.card{padding:15px 9px}.feature-icon{width:150px;height:150px}.card h3{font-size:15px}.intro{margin-bottom:30px}.btn{width:100%;min-width:0}.section{margin-top:32px}}
+@media(max-width:390px){.features{grid-template-columns:1fr}.feature-icon{width:150px;height:150px}}
 </style>
 </head>
 <body>
@@ -49,9 +50,10 @@ footer{border-top:1px solid rgba(93,145,205,.18);padding:28px 20px 40px;text-ali
 </header>
 <main class="main">
 <section class="intro">
-<h1>Outil d’entraînement sensoriel &amp; cognitif</h1>
+<h1>Outil d’entraînement Gratuit et sans Pub</h1>
 <p>Discriminations de couleurs, formes, lettres, mots et chiffres.</p>
 <p>Développez l’attention, la mémoire et la perception visuelle.</p>
+<div class="coming-soon">Bientôt disponible</div>
 <div class="actions">
 <a class="btn" href="#telecharger">↓ Télécharger le jeu</a>
 <a class="btn" href="#jouer">▶ Jouer en ligne</a>
@@ -60,11 +62,11 @@ footer{border-top:1px solid rgba(93,145,205,.18);padding:28px 20px 40px;text-ali
 <section class="section" id="telecharger">
 <h2 class="section-title">Ce que propose S.E.E.</h2>
 <div class="features">
-<article class="card"><img src="icon-palette.png" alt="Couleurs"><h3>Couleurs</h3><p>Entraînement à la discrimination des couleurs.</p></article>
-<article class="card"><img src="icon-shapes.png" alt="Formes"><h3>Formes</h3><p>Reconnaissance et discrimination des formes.</p></article>
-<article class="card"><img src="icon-abc.png" alt="Lettres"><h3>Lettres</h3><p>Exercices de reconnaissance des lettres.</p></article>
-<article class="card"><img src="icon-notes.png" alt="Mots"><h3>Mots</h3><p>Travail de reconnaissance et de mémoire.</p></article>
-<article class="card"><img src="icon-defi.png" alt="Mode Défi"><h3>Mode Défi</h3><p>Exercices de discrimination plus avancés.</p></article>
+<article class="card"><svg class="feature-icon" viewBox="0 0 150 150" role="img" aria-label="Couleurs"><defs><filter id="g1"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><linearGradient id="p1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff4d4d"/><stop offset=".5" stop-color="#ffd84d"/><stop offset="1" stop-color="#00eaff"/></linearGradient></defs><rect x="22" y="22" width="106" height="106" rx="25" fill="#071426" stroke="#00eaff" stroke-width="4" filter="url(#g1)"/><g stroke="#fff" stroke-width="2"><rect x="37" y="37" width="30" height="30" rx="6" fill="#ff304f"/><rect x="83" y="37" width="30" height="30" rx="6" fill="#43e047"/><rect x="37" y="83" width="30" height="30" rx="6" fill="#287cff"/><rect x="83" y="83" width="30" height="30" rx="6" fill="#ffd84d"/></g><circle cx="48" cy="48" r="5" fill="#fff" opacity=".8"/><path d="M30 118 Q75 140 120 118" fill="none" stroke="url(#p1)" stroke-width="5"/></svg><h3>Couleurs</h3><p>Entraînement à la discrimination des couleurs.</p></article>
+<article class="card"><svg class="feature-icon" viewBox="0 0 150 150" role="img" aria-label="Formes"><defs><filter id="g2"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect x="18" y="18" width="114" height="114" rx="26" fill="#071426" stroke="#b94cff" stroke-width="4" filter="url(#g2)"/><circle cx="50" cy="52" r="22" fill="#00eaff" fill-opacity=".85" stroke="#fff" stroke-width="3"/><polygon points="99,29 119,65 79,65" fill="#ff3ccf" stroke="#fff" stroke-width="3"/><rect x="34" y="83" width="35" height="35" rx="5" fill="#287cff" stroke="#fff" stroke-width="3" transform="rotate(-10 51 100)"/><polygon points="101,78 110,91 125,96 110,102 101,116 92,102 77,96 92,91" fill="#ffd84d" stroke="#fff" stroke-width="2.5"/></svg><h3>Formes</h3><p>Reconnaissance et discrimination des formes.</p></article>
+<article class="card"><svg class="feature-icon" viewBox="0 0 150 150" role="img" aria-label="Lettres"><defs><filter id="g3"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect x="18" y="18" width="114" height="114" rx="26" fill="#071426" stroke="#00eaff" stroke-width="4" filter="url(#g3)"/><text x="75" y="75" text-anchor="middle" dominant-baseline="middle" font-family="Arial,sans-serif" font-size="49" font-weight="900" fill="#fff" stroke="#287cff" stroke-width="2">ABC</text><path d="M39 106h72" stroke="#f22cff" stroke-width="5" stroke-linecap="round"/><circle cx="38" cy="38" r="5" fill="#00eaff"/></svg><h3>Lettres</h3><p>Exercices de reconnaissance des lettres.</p></article>
+<article class="card"><svg class="feature-icon" viewBox="0 0 150 150" role="img" aria-label="Mots"><defs><filter id="g4"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect x="23" y="16" width="104" height="118" rx="12" fill="#fff" stroke="#f22cff" stroke-width="4" filter="url(#g4)"/><path d="M39 43h70M39 61h70M39 79h56M39 97h45" stroke="#287cff" stroke-width="5" stroke-linecap="round"/><path d="M100 108l12 12" stroke="#ffd84d" stroke-width="6" stroke-linecap="round"/><circle cx="112" cy="108" r="8" fill="none" stroke="#ffd84d" stroke-width="4"/></svg><h3>Mots</h3><p>Travail de reconnaissance et de mémoire.</p></article>
+<article class="card"><svg class="feature-icon" viewBox="0 0 150 150" role="img" aria-label="Mode Défi"><defs><filter id="g5"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff5a6"/><stop offset=".45" stop-color="#ffd84d"/><stop offset="1" stop-color="#b87900"/></linearGradient></defs><path d="M45 32h60l-6 55H51z" fill="url(#gold)" stroke="#fff" stroke-width="3" filter="url(#g5)"/><path d="M45 42H27v15c0 16 11 25 25 25M105 42h18v15c0 16-11 25-25 25" fill="none" stroke="#ffd84d" stroke-width="7" stroke-linecap="round"/><rect x="68" y="87" width="14" height="20" fill="#ffd84d"/><path d="M52 108h46l12 16H40z" fill="#ffd84d" stroke="#fff" stroke-width="3"/><path d="M75 44l4 10 11 1-8 7 3 11-10-6-10 6 3-11-8-7 11-1z" fill="#fff7b0"/></svg><h3>Mode Défi</h3><p>Exercices de discrimination plus avancés.</p></article>
 </div>
 </section>
 <section class="section" id="jouer">

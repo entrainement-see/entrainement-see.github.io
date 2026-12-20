@@ -750,7 +750,34 @@ footer .social { justify-content:center; width:100%; }
     max-height: 140px !important;
   }
 }
-</style></head>
+</style>
+<style id="see-download-modal-styles">
+  .see-download-trigger{font:inherit;cursor:pointer;}
+  .see-download-trigger:hover{color:#fff;border-color:rgba(0,234,255,.62);box-shadow:0 0 22px rgba(0,220,255,.22),inset 0 1px rgba(255,255,255,.12),0 5px 0 #02050d;transform:translateY(-1px)}
+  .see-download-overlay{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(2,5,17,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .see-download-overlay.is-open{display:flex}
+  .see-download-dialog{position:relative;width:min(1050px,100%);max-height:min(90vh,900px);overflow:auto;padding:30px;border:1px solid rgba(0,225,255,.48);border-radius:24px;background:radial-gradient(ellipse at 50% 0%,rgba(0,190,255,.15),transparent 55%),linear-gradient(145deg,#111a36 0%,#090f23 65%,#17102f 100%);box-shadow:0 0 18px rgba(0,210,255,.24),0 0 55px rgba(125,65,255,.2),inset 0 1px rgba(255,255,255,.08);color:#eaf4ff}
+  .see-download-close{position:absolute;top:13px;right:15px;width:42px;height:42px;border:1px solid rgba(130,205,255,.38);border-radius:12px;background:rgba(12,25,52,.9);color:#fff;font-size:1.65rem;line-height:1;cursor:pointer;box-shadow:0 0 15px rgba(0,210,255,.14)}
+  .see-download-close:hover{border-color:#00eaff;color:#00eaff}
+  .see-download-heading{text-align:center;margin:0 48px 8px;font-size:clamp(1.45rem,3vw,2rem);font-weight:900;color:#fff;text-shadow:0 0 18px rgba(0,220,255,.35)}
+  .see-download-intro{text-align:center;margin:0 auto 25px;color:#b9c9e8;max-width:60ch;font-size:.95rem;line-height:1.55}
+  .see-download-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+  .see-download-card{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0;padding:22px 18px;border:1px solid rgba(105,170,255,.25);border-radius:19px;background:linear-gradient(160deg,rgba(24,43,78,.92),rgba(12,19,43,.96));box-shadow:inset 0 1px rgba(255,255,255,.06),0 8px 24px rgba(0,0,0,.2);}
+  .see-download-card:nth-child(2){border-color:rgba(0,230,190,.32)}
+  .see-download-card:nth-child(3){border-color:rgba(174,100,255,.35)}
+  .see-download-logo{height:66px;width:78px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center}
+  .see-download-logo svg{width:100%;height:100%;overflow:visible}
+  .see-download-card h3{margin:0 0 9px;color:#fff;font-size:1.25rem}
+  .see-download-card p{margin:0 0 18px;color:#c0cde4;font-size:.88rem;line-height:1.55;min-height:4.2em}
+  .see-download-links{display:flex;flex-direction:column;gap:10px;width:100%;margin-top:auto}
+  .see-download-link{display:flex;align-items:center;justify-content:center;min-height:43px;padding:10px 12px;border:1px solid rgba(0,225,255,.48);border-radius:11px;background:linear-gradient(180deg,rgba(0,170,220,.25),rgba(25,35,76,.9));color:#fff;text-decoration:none;font-size:.84rem;font-weight:850;box-shadow:0 0 14px rgba(0,200,255,.12);transition:transform .16s,border-color .16s,box-shadow .16s}
+  .see-download-link:hover{transform:translateY(-2px);border-color:#00edff;box-shadow:0 0 18px rgba(0,225,255,.3)}
+  .see-download-note{text-align:center;margin:20px 0 0;color:#8296ba;font-size:.76rem}
+  @media(max-width:760px){.see-download-overlay{padding:12px}.see-download-dialog{padding:25px 16px 19px;border-radius:19px}.see-download-grid{grid-template-columns:1fr;gap:12px}.see-download-card{display:grid;grid-template-columns:65px 1fr;column-gap:13px;text-align:left;align-items:center;padding:15px}.see-download-logo{grid-row:1 / span 2;width:60px;height:58px;margin:0}.see-download-card h3{margin:0 0 4px}.see-download-card p{min-height:0;margin:0;font-size:.82rem}.see-download-links{grid-column:1 / -1;flex-direction:row;flex-wrap:wrap;margin-top:12px}.see-download-link{flex:1 1 145px}.see-download-heading{margin-top:12px}.see-download-intro{margin-bottom:17px}}
+  @media(prefers-reduced-motion:reduce){.see-download-link,.see-download-trigger{transition:none}}
+</style>
+
+</head>
 <body>
 <main class="page">
 <header class="banner">
@@ -764,8 +791,7 @@ footer .social { justify-content:center; width:100%; }
       </p>
 <div class="availability availability-list" data-i18n-html="availability"><div><strong data-i18n="avail_apps">Applications Windows, Android et Linux :</strong> bientôt disponibles</div></div>
 <div class="actions">
-<span class="btn" data-i18n="btn_download">↓ Télécharger le jeu</span>
-<span class="btn" data-i18n="btn_play">▶ Jouer en ligne</span>
+<button class="btn see-download-trigger" data-i18n="btn_download" id="see-download-open" type="button">↓ Télécharger le jeu</button>
 </div>
 </section>
 <section aria-labelledby="feedback-title" class="feedback">
@@ -879,6 +905,50 @@ footer .social { justify-content:center; width:100%; }
 </div>
 </footer>
 </main>
+
+<div aria-hidden="true" aria-labelledby="see-download-title" aria-modal="true" class="see-download-overlay" id="see-download-modal" role="dialog">
+  <div class="see-download-dialog" role="document">
+    <button aria-label="Fermer" class="see-download-close" data-i18n-aria="download_close" id="see-download-close" type="button">×</button>
+    <h2 class="see-download-heading" data-i18n="download_title" id="see-download-title">Télécharger S.E.E.</h2>
+    <p class="see-download-intro" data-i18n="download_intro">Choisissez votre système pour télécharger l’application S.E.E.</p>
+    <div class="see-download-grid">
+      <article class="see-download-card">
+        <div aria-hidden="true" class="see-download-logo">
+          <svg viewBox="0 0 80 66" role="img"><path fill="#00A4EF" d="M3 9 35 4v26H3z"/><path fill="#7FBA00" d="M40 3 77 0v30H40z"/><path fill="#F25022" d="M3 35h32v27L3 57z"/><path fill="#FFB900" d="M40 35h37v31l-37-4z"/></svg>
+        </div>
+        <h3 data-i18n="download_windows">Windows</h3>
+        <p data-i18n="download_windows_desc">Installez S.E.E. sur votre ordinateur ou utilisez la version portable sans installation.</p>
+        <div class="see-download-links">
+          <a class="see-download-link" download href="https://github.com/juj46/Entrainement-S.E.E./releases/download/V1.1/SEE-1.0.0-Windows-Setup.exe" data-i18n="download_windows_setup">↓ Installateur Windows</a>
+          <a class="see-download-link" download href="https://github.com/juj46/Entrainement-S.E.E./releases/download/V1.1/SEE-1.0.0-Windows-Portable.exe" data-i18n="download_windows_portable">↓ Version portable</a>
+        </div>
+      </article>
+      <article class="see-download-card">
+        <div aria-hidden="true" class="see-download-logo">
+          <svg viewBox="0 0 80 66" role="img"><g fill="#3DDC84"><path d="M20 24 11 10a2 2 0 0 1 3-2l10 15M60 24l9-14a2 2 0 1 1 3 2L62 25"/><rect x="12" y="23" width="56" height="34" rx="13"/><path d="M12 37H4v15h8zm56 0h8v15h-8zM23 52h9v12h-9zm25 0h9v12h-9z"/><circle cx="28" cy="34" r="2.5" fill="#092b21"/><circle cx="52" cy="34" r="2.5" fill="#092b21"/></g></svg>
+        </div>
+        <h3 data-i18n="download_android">Android</h3>
+        <p data-i18n="download_android_desc">Téléchargez le fichier APK officiel signé de S.E.E. pour l’installer sur votre appareil Android.</p>
+        <div class="see-download-links">
+          <a class="see-download-link" download href="https://github.com/juj46/Entrainement-S.E.E./releases/download/V1.1/SEE-1.0.0-release-signe.apk" data-i18n="download_android_apk">↓ APK signé</a>
+        </div>
+      </article>
+      <article class="see-download-card">
+        <div aria-hidden="true" class="see-download-logo">
+          <svg viewBox="0 0 80 72" role="img"><path fill="#fff" d="M40 3C25 3 18 17 18 35c-7 8-10 18-7 26 2 5 7 7 12 4l8-8h18l8 8c5 3 10 1 12-4 3-8 0-18-7-26C62 17 55 3 40 3Z"/><ellipse cx="40" cy="35" rx="16" ry="22" fill="#222"/><ellipse cx="32" cy="26" rx="5" ry="7" fill="#fff"/><ellipse cx="48" cy="26" rx="5" ry="7" fill="#fff"/><circle cx="33" cy="27" r="2.5" fill="#111"/><circle cx="47" cy="27" r="2.5" fill="#111"/><path fill="#ffb900" d="m40 34-10 7 10 4 10-4z"/><path fill="#ffb900" d="m26 57-8 9 12-3zm28 0 8 9-12-3z"/></svg>
+        </div>
+        <h3 data-i18n="download_linux">Linux</h3>
+        <p data-i18n="download_linux_desc">Choisissez le format adapté à votre distribution : AppImage ou paquet DEB.</p>
+        <div class="see-download-links">
+          <a class="see-download-link" download href="https://github.com/juj46/Entrainement-S.E.E./releases/download/V1.1/SEE-1.0.0-linux-x86_64.AppImage" data-i18n="download_linux_appimage">↓ AppImage</a>
+          <a class="see-download-link" download href="https://github.com/juj46/Entrainement-S.E.E./releases/download/V1.1/SEE-1.0.0-linux-amd64.deb" data-i18n="download_linux_deb">↓ Paquet DEB</a>
+        </div>
+      </article>
+    </div>
+    <p class="see-download-note" data-i18n="download_release_note">Fichiers de la version S.E.E. 1.1 — Release GitHub V1.1.</p>
+  </div>
+</div>
+
 <script>
 (function () {
   const translations = {
@@ -890,7 +960,21 @@ footer .social { justify-content:center; width:100%; }
       hero_desc: "Discriminations de couleurs, formes, lettres, mots et chiffres.<br>Développez l’attention, la mémoire et la perception visuelle.",
       availability: "<strong>Applications Windows, Android et Linux :</strong> bientôt disponibles",
       btn_download: "↓ Télécharger le jeu",
-      btn_play: "▶ Jouer en ligne",
+      download_title: "Télécharger S.E.E.",
+      download_intro: "Choisissez votre système pour télécharger l’application S.E.E.",
+      download_close: "Fermer la fenêtre de téléchargement",
+      download_windows: "Windows",
+      download_windows_desc: "Installez S.E.E. sur votre ordinateur ou utilisez la version portable sans installation.",
+      download_windows_setup: "↓ Installateur Windows",
+      download_windows_portable: "↓ Version portable",
+      download_android: "Android",
+      download_android_desc: "Téléchargez le fichier APK officiel signé de S.E.E. pour l’installer sur votre appareil Android.",
+      download_android_apk: "↓ APK signé",
+      download_linux: "Linux",
+      download_linux_desc: "Choisissez le format adapté à votre distribution : AppImage ou paquet DEB.",
+      download_linux_appimage: "↓ AppImage",
+      download_linux_deb: "↓ Paquet DEB",
+      download_release_note: "Fichiers de la version S.E.E. 1.1 — Release GitHub V1.1.",
       fb_eyebrow: "Votre expérience compte",
       fb_title: "Vous avez déjà pratiqué ou participé à un stage ?",
       fb_text: "Votre retour m’intéresse ! Vos expériences, vos conseils et vos façons de faire pourront m’aider à enrichir la notice avec de vrais conseils pratiques, des pistes concrètes et des méthodes utiles pour accompagner le plus grand nombre.",
@@ -951,7 +1035,21 @@ footer .social { justify-content:center; width:100%; }
       hero_desc: "Discrimination of colors, shapes, letters, words and numbers.<br>Develop attention, memory and visual perception.",
       availability: "<strong>Windows, Android and Linux apps:</strong> coming soon",
       btn_download: "↓ Download the game",
-      btn_play: "▶ Play online",
+      download_title: "Download S.E.E.",
+      download_intro: "Choose your operating system to download the S.E.E. app.",
+      download_close: "Close download window",
+      download_windows: "Windows",
+      download_windows_desc: "Install S.E.E. on your computer or use the portable version without installation.",
+      download_windows_setup: "↓ Windows installer",
+      download_windows_portable: "↓ Portable version",
+      download_android: "Android",
+      download_android_desc: "Download the official signed S.E.E. APK file to install it on your Android device.",
+      download_android_apk: "↓ Signed APK",
+      download_linux: "Linux",
+      download_linux_desc: "Choose the format suited to your distribution: AppImage or DEB package.",
+      download_linux_appimage: "↓ AppImage",
+      download_linux_deb: "↓ DEB package",
+      download_release_note: "S.E.E. 1.1 files — GitHub Release V1.1.",
       fb_eyebrow: "Your experience matters",
       fb_title: "Have you already practiced or taken part in a workshop?",
       fb_text: "I’d love to hear from you! Your experiences, tips and ways of working can help me enrich the guide with real practical advice, concrete ideas and useful methods to support as many people as possible.",
@@ -1012,7 +1110,21 @@ footer .social { justify-content:center; width:100%; }
       hero_desc: "Discriminación de colores, formas, letras, palabras y números.<br>Desarrolla la atención, la memoria y la percepción visual.",
       availability: "<strong>Aplicaciones Windows, Android y Linux:</strong> próximamente disponibles",
       btn_download: "↓ Descargar el juego",
-      btn_play: "▶ Jugar en línea",
+      download_title: "Descargar S.E.E.",
+      download_intro: "Elige tu sistema operativo para descargar la aplicación S.E.E.",
+      download_close: "Cerrar la ventana de descarga",
+      download_windows: "Windows",
+      download_windows_desc: "Instala S.E.E. en tu ordenador o utiliza la versión portátil sin instalación.",
+      download_windows_setup: "↓ Instalador de Windows",
+      download_windows_portable: "↓ Versión portátil",
+      download_android: "Android",
+      download_android_desc: "Descarga el archivo APK oficial firmado de S.E.E. para instalarlo en tu dispositivo Android.",
+      download_android_apk: "↓ APK firmado",
+      download_linux: "Linux",
+      download_linux_desc: "Elige el formato adecuado para tu distribución: AppImage o paquete DEB.",
+      download_linux_appimage: "↓ AppImage",
+      download_linux_deb: "↓ Paquete DEB",
+      download_release_note: "Archivos de S.E.E. 1.1 — Release de GitHub V1.1.",
       fb_eyebrow: "Tu experiencia cuenta",
       fb_title: "¿Ya has practicado o participado en un taller?",
       fb_text: "¡Me interesa tu opinión! Tus experiencias, consejos y formas de hacer pueden ayudarme a enriquecer la guía con consejos prácticos reales, pistas concretas y métodos útiles para acompañar al mayor número de personas.",
@@ -1113,6 +1225,10 @@ footer .social { justify-content:center; width:100%; }
     document.querySelectorAll('.lang-switcher button').forEach(btn => {
       btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
     });
+    document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+      const key = el.getAttribute('data-i18n-aria');
+      if (t[key] !== undefined) el.setAttribute('aria-label', t[key]);
+    });
 
     try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
   }
@@ -1122,6 +1238,36 @@ footer .social { justify-content:center; width:100%; }
     document.querySelectorAll('.lang-switcher button').forEach(btn => {
       btn.addEventListener('click', () => setLanguage(btn.getAttribute('data-lang')));
     });
+
+    const modal = document.getElementById('see-download-modal');
+    const openButton = document.getElementById('see-download-open');
+    const closeButton = document.getElementById('see-download-close');
+    let previousFocus = null;
+    function openDownloadModal() {
+      if (!modal) return;
+      previousFocus = document.activeElement;
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      closeButton && closeButton.focus();
+    }
+    function closeDownloadModal() {
+      if (!modal) return;
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      if (previousFocus && typeof previousFocus.focus === 'function') previousFocus.focus();
+    }
+    if (openButton) openButton.addEventListener('click', openDownloadModal);
+    if (closeButton) closeButton.addEventListener('click', closeDownloadModal);
+    if (modal) {
+      modal.addEventListener('click', event => {
+        if (event.target === modal) closeDownloadModal();
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && modal.classList.contains('is-open')) closeDownloadModal();
+      });
+    }
   });
 })();
 </script>

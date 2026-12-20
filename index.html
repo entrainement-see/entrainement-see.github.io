@@ -752,8 +752,25 @@ footer .social { justify-content:center; width:100%; }
 }
 </style>
 <style id="see-download-modal-styles">
-  .see-download-trigger{font:inherit;cursor:pointer;}
-  .see-download-trigger:hover{color:#fff;border-color:rgba(0,234,255,.62);box-shadow:0 0 22px rgba(0,220,255,.22),inset 0 1px rgba(255,255,255,.12),0 5px 0 #02050d;transform:translateY(-1px)}
+  .see-download-trigger{
+    font:inherit;
+    cursor:pointer;
+    color:#fff;
+    border:1px solid rgba(0,245,255,.9);
+    background:linear-gradient(135deg,#087dff 0%,#0755d9 48%,#7137dc 100%);
+    text-shadow:0 1px 2px rgba(0,0,0,.35);
+    box-shadow:inset 0 1px rgba(255,255,255,.32),inset 0 -7px 15px rgba(13,15,76,.28),0 5px 0 #09245c,0 0 18px rgba(0,205,255,.42),0 0 34px rgba(105,55,255,.25);
+    transition:transform .16s ease,box-shadow .16s ease,filter .16s ease;
+  }
+  .see-download-trigger:hover{
+    color:#fff;
+    border-color:#8fffff;
+    filter:brightness(1.16);
+    box-shadow:inset 0 1px rgba(255,255,255,.38),0 5px 0 #09245c,0 0 24px rgba(0,235,255,.62),0 0 42px rgba(130,70,255,.38);
+    transform:translateY(-2px);
+  }
+  .see-download-trigger:focus-visible{outline:3px solid #fff;outline-offset:4px;}
+  .see-download-trigger:active{transform:translateY(2px);box-shadow:inset 0 2px 8px rgba(0,0,0,.3),0 2px 0 #09245c,0 0 18px rgba(0,205,255,.4)}
   .see-download-overlay{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(2,5,17,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
   .see-download-overlay.is-open{display:flex}
   .see-download-dialog{position:relative;width:min(1050px,100%);max-height:min(90vh,900px);overflow:auto;padding:30px;border:1px solid rgba(0,225,255,.48);border-radius:24px;background:radial-gradient(ellipse at 50% 0%,rgba(0,190,255,.15),transparent 55%),linear-gradient(145deg,#111a36 0%,#090f23 65%,#17102f 100%);box-shadow:0 0 18px rgba(0,210,255,.24),0 0 55px rgba(125,65,255,.2),inset 0 1px rgba(255,255,255,.08);color:#eaf4ff}

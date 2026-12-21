@@ -1382,5 +1382,13 @@ width:96px !important;height:96px !important;min-width:96px !important;min-heigh
 max-width:96px !important;max-height:96px !important;flex:0 0 96px !important;margin:0 auto 6px !important}
 }
 </style>
+<style id="see-download-order-phone">
+/* Téléphone : Linux, puis Android, puis Windows. */
+@media (max-width:760px), (max-height:500px) and (pointer:coarse){
+.see-download-card:has([data-i18n="download_linux"]){order:1}
+.see-download-card:has([data-i18n="download_android"]){order:2}
+.see-download-card:has([data-i18n="download_windows"]){order:3}
+}
+</style>
 </body>
 </html>

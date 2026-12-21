@@ -794,6 +794,41 @@ footer .social { justify-content:center; width:100%; }
   @media(prefers-reduced-motion:reduce){.see-download-link,.see-download-trigger{transition:none}}
 </style>
 
+
+<style id="see-mobile-feature-cards-compact">
+/* Téléphone : les cartes activités épousent le contenu, sans hauteur vide. */
+@media (max-width: 520px) {
+  .features { gap: 12px !important; }
+  .features .feature {
+    box-sizing: border-box !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 14px 14px 16px !important;
+    justify-content: flex-start !important;
+  }
+  .features .feature h3 {
+    margin: 0 0 8px !important;
+    padding: 0 !important;
+    gap: 0 !important;
+  }
+  .features .feature h3 > img.title-icon,
+  .features .feature img.title-icon,
+  .features .feature img.trophy-image {
+    width: 120px !important;
+    height: 120px !important;
+    min-width: 120px !important;
+    min-height: 120px !important;
+    max-width: 120px !important;
+    max-height: 120px !important;
+    flex: 0 0 120px !important;
+    margin: 0 auto 8px !important;
+  }
+  .features .feature p {
+    margin: 0 auto !important;
+    line-height: 1.4 !important;
+  }
+}
+</style>
 </head>
 <body>
 <main class="page">
@@ -1288,5 +1323,64 @@ footer .social { justify-content:center; width:100%; }
   });
 })();
 </script>
+
+<style id="see-mobile-feature-card-height-final">
+/* Téléphone : les cartes se terminent près du texte, sans hauteur vide imposée. */
+@media (max-width: 520px) {
+  .features {
+    grid-template-columns: minmax(0, 1fr) !important;
+    align-items: start !important;
+    gap: 12px !important;
+  }
+  .features .feature {
+    box-sizing: border-box !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 14px 16px 24px !important;
+    justify-content: flex-start !important;
+  }
+  .features .feature h3 {
+    margin: 0 0 8px !important;
+    padding: 0 !important;
+  }
+  .features .feature h3 > img.title-icon,
+  .features .feature img.title-icon,
+  .features .feature img.trophy-image {
+    width: 140px !important;
+    height: 140px !important;
+    min-width: 140px !important;
+    min-height: 140px !important;
+    max-width: 140px !important;
+    max-height: 140px !important;
+    flex: 0 0 140px !important;
+    margin: 0 auto 8px !important;
+  }
+  .features .feature p {
+    margin: 0 auto !important;
+    padding: 0 !important;
+    max-width: 42ch !important;
+    line-height: 1.45 !important;
+  }
+}
+</style>
+
+<style id="see-feature-compact">
+/* Cadres des activités : hauteur selon le contenu, icônes réduites. */
+.features .feature{min-height:0 !important;padding:14px 14px 16px !important}
+.features .feature h3{margin:0 0 8px !important}
+.features .feature h3 > img.title-icon,.features .feature img.title-icon,.features .feature img.trophy-image{
+width:120px !important;height:120px !important;min-width:120px !important;min-height:120px !important;
+max-width:120px !important;max-height:120px !important;flex:0 0 120px !important;margin:0 auto 8px !important}
+.features .feature p{line-height:1.4 !important}
+@media (max-width:520px){
+.features{gap:10px !important}
+.features .feature{grid-column:auto !important}
+.features .feature{padding:10px 14px 12px !important}
+.features .feature h3{margin:0 0 6px !important}
+.features .feature h3 > img.title-icon,.features .feature img.title-icon,.features .feature img.trophy-image{
+width:96px !important;height:96px !important;min-width:96px !important;min-height:96px !important;
+max-width:96px !important;max-height:96px !important;flex:0 0 96px !important;margin:0 auto 6px !important}
+}
+</style>
 </body>
 </html>

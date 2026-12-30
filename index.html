@@ -828,8 +828,8 @@ footer .social { justify-content:center; width:100%; }
 }
 </style>
 <style id="see-roadmap-and-app-preview">
-  .roadmap-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
-  .roadmap-card{display:flex;flex-direction:column;min-width:0;padding:16px 16px 17px;border:1px solid rgba(95,190,255,.2);border-radius:18px;background:radial-gradient(circle at 0 0,rgba(0,234,255,.09),transparent 55%),linear-gradient(155deg,rgba(12,28,59,.95),rgba(4,10,26,.96));box-shadow:inset 0 1px rgba(255,255,255,.05),0 14px 30px rgba(0,0,0,.2)}
+  .roadmap-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  .roadmap-card{min-width:0;padding:16px 16px 17px;border:1px solid rgba(95,190,255,.2);border-radius:18px;background:radial-gradient(circle at 0 0,rgba(0,234,255,.09),transparent 55%),linear-gradient(155deg,rgba(12,28,59,.95),rgba(4,10,26,.96));box-shadow:inset 0 1px rgba(255,255,255,.05),0 14px 30px rgba(0,0,0,.2)}
   .roadmap-card.roadmap-current{border-color:rgba(255,216,77,.42);background:radial-gradient(circle at 0 0,rgba(255,216,77,.11),transparent 55%),linear-gradient(155deg,rgba(40,34,28,.65),rgba(4,10,26,.97))}
   .roadmap-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
   .roadmap-version{font-size:1.12rem;font-weight:900;letter-spacing:.04em;color:#8cefff;text-shadow:0 0 12px rgba(0,234,255,.28)}
@@ -840,17 +840,6 @@ footer .social { justify-content:center; width:100%; }
   .roadmap-card p{color:#aab8d2;font-size:.86rem;line-height:1.4}
   .roadmap-card .roadmap-date{font-size:.78rem;color:#79dcf5;font-weight:800;margin-bottom:6px}
   .roadmap-current .roadmap-date{color:#ffe27a}
-  .roadmap-details{margin-top:auto;border:1px solid rgba(0,234,255,.24);border-radius:12px;background:rgba(2,10,26,.55);overflow:hidden}
-  .roadmap-details>summary{list-style:none;position:relative;padding:10px 34px 10px 12px;color:#8cefff;font-size:.78rem;font-weight:850;cursor:pointer;user-select:none}
-  .roadmap-details>summary::-webkit-details-marker{display:none}
-  .roadmap-details>summary:after{content:'＋';position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:1rem;color:#d4a7ff;text-shadow:0 0 9px rgba(190,120,255,.55)}
-  .roadmap-details[open]>summary:after{content:'−'}
-  .roadmap-details>summary:hover{color:#fff;text-shadow:0 0 10px rgba(0,234,255,.5)}
-  .roadmap-details ul{margin:0;padding:0 14px 12px 28px}
-  .roadmap-details li{color:#b9c9e2;font-size:.78rem;line-height:1.48;margin:0 0 8px}
-  .roadmap-details li:last-child{margin-bottom:0}
-  .roadmap-current .roadmap-details{border-color:rgba(255,216,77,.22)}
-  .roadmap-current .roadmap-details>summary{color:#ffe27a}
   .app-preview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
   .app-preview-card{margin:0;min-width:0;padding:12px;border:1px solid rgba(95,190,255,.2);border-radius:19px;background:linear-gradient(155deg,rgba(12,28,59,.94),rgba(4,10,26,.97));box-shadow:inset 0 1px rgba(255,255,255,.05),0 14px 30px rgba(0,0,0,.22);overflow:hidden}
   .app-preview-card img,.preview-placeholder{display:block;width:100%;aspect-ratio:738/1600;object-fit:contain;object-position:top center;border-radius:12px;background:#050a19}
@@ -908,47 +897,18 @@ footer .social { justify-content:center; width:100%; }
 <p class="roadmap-date" data-i18n="roadmap_v00_line">V0.0 — Début novembre 2026</p>
 <p class="roadmap-date" data-i18n="roadmap_v10_line">V1.0 — 15 décembre 2026 (mise en ligne)</p>
 <p class="roadmap-date" data-i18n="roadmap_v11_line">V1.1 — 20 décembre 2026 (premières applications)</p>
-<details class="roadmap-details">
-<summary data-i18n="roadmap_detail_open">Voir les améliorations et les dates</summary>
-<ul>
-<li data-i18n="roadmap_origin_v00">V0.0 · Début novembre 2026 — lancement du projet, conception du jeu et des premiers exercices.</li>
-<li data-i18n="roadmap_origin_v10">V1.0 · 15 décembre 2026 — première mise en ligne publique ; exercices Couleurs, Formes, Lettres, Mots et Nombres, modes Solo et Expert, Mode Défi et Total MIX.</li>
-<li data-i18n="roadmap_origin_v11">V1.1 · 20 décembre 2026 — premières applications Android, Linux et Windows ; poursuite de l’intégration des modes multijoueurs et des adaptations aux écrans.</li>
-<li data-i18n="roadmap_origin_v11_audio">Audio — 919 fichiers MP3 par langue, soit 2 757 fichiers au total pour le français, l’anglais et l’espagnol.</li>
-</ul>
-</details>
 </article>
 <article class="roadmap-card roadmap-done">
 <div class="roadmap-top"><span class="roadmap-version">V1.2</span><span class="roadmap-state" data-i18n="roadmap_soon">Bientôt</span></div>
 <h3 data-i18n="roadmap_v11_title">Améliorations du jeu et de la sécurité</h3>
-<p class="roadmap-date" data-i18n="roadmap_v11_date">Fin décembre 2026</p>
+<p class="roadmap-date" data-i18n="roadmap_v11_date">Améliorations et corrections</p>
 <p data-i18n="roadmap_v11_text">Amélioration du fonctionnement du jeu et renforcement de la sécurité, avec correction des erreurs et des problèmes rencontrés.</p>
-<details class="roadmap-details">
-<summary data-i18n="roadmap_detail_open">Voir les améliorations et les dates</summary>
-<ul>
-<li data-i18n="roadmap_classic_v12a">Mi-décembre 2026 — optimisation et corrections de l’interface : affichage sur téléphone, tablette et ordinateur, menus et fenêtres plus compacts.</li>
-<li data-i18n="roadmap_classic_v12b">15–22 décembre 2026 — améliorations des statistiques : filtres, temps moyen par manche, graphique et suivi de progression.</li>
-<li data-i18n="roadmap_classic_v12c">20–28 décembre 2026 — améliorations du jeu classique et du multijoueur : réglages, séquences, salon et fonctionnement des exercices.</li>
-<li data-i18n="roadmap_classic_v12d">29 décembre 2026 — contrôles de sécurité du salon et des annonces de version ; refus des connexions avec une version incompatible.</li>
-<li data-i18n="roadmap_classic_v12e">Périmètre V1.2 — ces notes concernent le jeu classique, ses modes et sa sécurité. Les fonctions destinées spécifiquement aux personnes aveugles ou malvoyantes sont détaillées séparément dans V1.3.</li>
-</ul>
-</details>
 </article>
 <article class="roadmap-card roadmap-current">
 <div class="roadmap-top"><span class="roadmap-version">V1.3</span><span class="roadmap-state" data-i18n="roadmap_progress">En cours</span></div>
 <h3 data-i18n="roadmap_v12_title">Accessibilité et navigation vocale</h3>
-<p class="roadmap-date" data-i18n="roadmap_v12_date">Développement en cours — décembre 2026</p>
+<p class="roadmap-date" data-i18n="roadmap_v12_date">Développement en cours</p>
 <p data-i18n="roadmap_v12_text">Adapter le jeu aux personnes aveugles ou malvoyantes grâce aux commandes vocales et aux retours audio.</p>
-<details class="roadmap-details">
-<summary data-i18n="roadmap_detail_open">Voir les améliorations et les dates</summary>
-<ul>
-<li data-i18n="roadmap_access_v13a">18–20 décembre 2026 — intégration et amélioration de la commande vocale : reconnaissance des commandes, sélection des éléments et navigation dans les fenêtres.</li>
-<li data-i18n="roadmap_access_v13b">21–23 décembre 2026 — annonces vocales des statistiques, des réglages, des résultats, des joueurs et des messages du salon.</li>
-<li data-i18n="roadmap_access_v13c">26–27 décembre 2026 — choix entre commande vocale complète, allégée ou désactivée ; annonces adaptées et retours sonores.</li>
-<li data-i18n="roadmap_access_v13d">28–29 décembre 2026 — amélioration de l’accès au microphone, des commandes et des annonces ; vérifications complémentaires de la sécurité.</li>
-<li data-i18n="roadmap_access_v13e">Audio — 1 384 fichiers MP3 par langue, soit 4 152 fichiers au total pour le français, l’anglais et l’espagnol.</li>
-</ul>
-</details>
 </article>
 </div>
 </section>
@@ -1182,21 +1142,6 @@ footer .social { justify-content:center; width:100%; }
       roadmap_v12_title: 'Accessibilité et navigation vocale',
       roadmap_v12_date: 'Développement en cours',
       roadmap_v12_text: 'Adapter le jeu aux personnes aveugles ou malvoyantes grâce aux commandes vocales et aux retours audio.',
-      roadmap_detail_open: 'Voir les améliorations et les dates',
-      roadmap_origin_v00: 'V0.0 · Début novembre 2026 — lancement du projet, conception du jeu et des premiers exercices.',
-      roadmap_origin_v10: 'V1.0 · 15 décembre 2026 — première mise en ligne publique ; exercices Couleurs, Formes, Lettres, Mots et Nombres, modes Solo et Expert, Mode Défi et Total MIX.',
-      roadmap_origin_v11: 'V1.1 · 20 décembre 2026 — premières applications Android, Linux et Windows ; poursuite de l’intégration des modes multijoueurs et des adaptations aux écrans.',
-      roadmap_origin_v11_audio: 'Audio — 919 fichiers MP3 par langue, soit 2 757 fichiers au total pour le français, l’anglais et l’espagnol.',
-      roadmap_classic_v12a: 'Mi-décembre 2026 — optimisation et corrections de l’interface : affichage sur téléphone, tablette et ordinateur, menus et fenêtres plus compacts.',
-      roadmap_classic_v12b: '15–22 décembre 2026 — améliorations des statistiques : filtres, temps moyen par manche, graphique et suivi de progression.',
-      roadmap_classic_v12c: '20–28 décembre 2026 — améliorations du jeu classique et du multijoueur : réglages, séquences, salon et fonctionnement des exercices.',
-      roadmap_classic_v12d: '29 décembre 2026 — contrôles de sécurité du salon et des annonces de version ; refus des connexions avec une version incompatible.',
-      roadmap_classic_v12e: 'Périmètre V1.2 — ces notes concernent le jeu classique, ses modes et sa sécurité. Les fonctions destinées spécifiquement aux personnes aveugles ou malvoyantes sont détaillées séparément dans V1.3.',
-      roadmap_access_v13a: '18–20 décembre 2026 — intégration et amélioration de la commande vocale : reconnaissance des commandes, sélection des éléments et navigation dans les fenêtres.',
-      roadmap_access_v13b: '21–23 décembre 2026 — annonces vocales des statistiques, des réglages, des résultats, des joueurs et des messages du salon.',
-      roadmap_access_v13c: '26–27 décembre 2026 — choix entre commande vocale complète, allégée ou désactivée ; annonces adaptées et retours sonores.',
-      roadmap_access_v13d: '28–29 décembre 2026 — amélioration de l’accès au microphone, des commandes et des annonces ; vérifications complémentaires de la sécurité.',
-      roadmap_access_v13e: 'Audio — 1 384 fichiers MP3 par langue, soit 4 152 fichiers au total pour le français, l’anglais et l’espagnol.',
       sec_preview: 'Aperçu de l’application',
       preview_desc: 'Quelques écrans de S.E.E. sur mobile',
       preview_cap1: 'Écran d’accueil de S.E.E.',
@@ -1215,7 +1160,7 @@ footer .social { justify-content:center; width:100%; }
       feat_numbers: "Un exercice dédié aux chiffres, avec des séquences et des réglages de tirage aléatoire.",
       feat_totalmix: "Lettres, mots, chiffres, formes et couleurs se mélangent au hasard. Pour les lettres et les mots, choix entre minuscules et majuscules.",
       feat_totalmix_title: "Total MIX",
-      feat_defi: "Défis variés autour des couleurs, formes, lettres, mots et chiffres. Pour les lettres et les mots, choix entre minuscules et majuscules.",
+      feat_defi: "Deux exercices au choix : Éléments (une même couleur pour 3 éléments différents) ou Couleurs (3 éléments identiques avec 3 couleurs différentes).",
       feat_defi_title: "Mode Défi",
       feat_mix_colors_shapes_title: "Couleurs & Formes",
       feat_mix_colors_shapes: "Mélange de couleurs et de formes géométriques pour entraîner la discrimination visuelle combinée.",
@@ -1299,21 +1244,6 @@ footer .social { justify-content:center; width:100%; }
       roadmap_v12_title: 'Accessibility and voice navigation',
       roadmap_v12_date: 'Development in progress',
       roadmap_v12_text: 'Adapting the game for blind and visually impaired people with voice commands and audio feedback.',
-      roadmap_detail_open: 'View improvements and dates',
-      roadmap_origin_v00: 'V0.0 · Early November 2026 — project launch, game design and first exercises.',
-      roadmap_origin_v10: 'V1.0 · December 15, 2026 — first public release; Colors, Shapes, Letters, Words and Numbers exercises, Solo and Expert modes, Challenge mode and Total MIX.',
-      roadmap_origin_v11: 'V1.1 · December 20, 2026 — first Android, Linux and Windows applications; continued integration of multiplayer modes and screen adaptations.',
-      roadmap_origin_v11_audio: 'Audio — 919 MP3 files per language, for a total of 2,757 files across French, English and Spanish.',
-      roadmap_classic_v12a: 'Mid-December 2026 — interface optimization and fixes: improved layouts for phones, tablets and computers, with more compact menus and windows.',
-      roadmap_classic_v12b: 'December 15–22, 2026 — statistics improvements: filters, average time per round, chart and progress tracking.',
-      roadmap_classic_v12c: 'December 20–28, 2026 — improvements to the standard game and multiplayer: settings, sequences, rooms and exercise behavior.',
-      roadmap_classic_v12d: 'December 29, 2026 — security checks for multiplayer rooms and version announcements; incompatible versions are refused.',
-      roadmap_classic_v12e: 'V1.2 scope — these notes cover the standard game, its modes and security. Features specifically designed for blind and visually impaired players are listed separately under V1.3.',
-      roadmap_access_v13a: 'December 18–20, 2026 — integration and improvement of voice control: command recognition, item selection and navigation between windows.',
-      roadmap_access_v13b: 'December 21–23, 2026 — spoken announcements for statistics, settings, results, players and room messages.',
-      roadmap_access_v13c: 'December 26–27, 2026 — choice of full, light or disabled voice control; adapted announcements and audio feedback.',
-      roadmap_access_v13d: 'December 28–29, 2026 — improved microphone access, commands and announcements; additional security checks.',
-      roadmap_access_v13e: 'Audio — 1,384 MP3 files per language, for a total of 4,152 files across French, English and Spanish.',
       sec_preview: 'App preview',
       preview_desc: 'A look at S.E.E. on mobile',
       preview_cap1: 'S.E.E. home screen',
@@ -1332,7 +1262,7 @@ footer .social { justify-content:center; width:100%; }
       feat_numbers: "An exercise dedicated to numbers, with sequences and random-draw settings.",
       feat_totalmix: "Letters, words, numbers, shapes and colors are mixed at random. For letters and words, choice between lowercase and uppercase.",
       feat_totalmix_title: "Total MIX",
-      feat_defi: "Varied challenges around colors, shapes, letters, words and numbers. For letters and words, choice between lowercase and uppercase.",
+      feat_defi: "Choose between two exercises: Elements (one matching color for 3 different elements) or Colors (3 identical elements in 3 different colors).",
       feat_defi_title: "Challenge Mode",
       feat_mix_colors_shapes_title: "Colors & Shapes",
       feat_mix_colors_shapes: "A mix of colors and geometric shapes to train combined visual discrimination.",
@@ -1416,21 +1346,6 @@ footer .social { justify-content:center; width:100%; }
       roadmap_v12_title: 'Accesibilidad y navegación por voz',
       roadmap_v12_date: 'Desarrollo en curso',
       roadmap_v12_text: 'Adaptar el juego para personas ciegas o con baja visión mediante comandos de voz y respuestas de audio.',
-      roadmap_detail_open: 'Ver mejoras y fechas',
-      roadmap_origin_v00: 'V0.0 · Principios de noviembre de 2026 — inicio del proyecto, diseño del juego y primeros ejercicios.',
-      roadmap_origin_v10: 'V1.0 · 15 de diciembre de 2026 — primera publicación pública; ejercicios de Colores, Formas, Letras, Palabras y Números, modos Solo y Experto, modo Desafío y Total MIX.',
-      roadmap_origin_v11: 'V1.1 · 20 de diciembre de 2026 — primeras aplicaciones para Android, Linux y Windows; continuación de la integración del multijugador y adaptación a las pantallas.',
-      roadmap_origin_v11_audio: 'Audio — 919 archivos MP3 por idioma, es decir, 2.757 archivos en total en francés, inglés y español.',
-      roadmap_classic_v12a: 'Mediados de diciembre de 2026 — optimización y correcciones de la interfaz: mejor visualización en móviles, tabletas y ordenadores, con menús y ventanas más compactos.',
-      roadmap_classic_v12b: '15–22 de diciembre de 2026 — mejoras de estadísticas: filtros, tiempo medio por ronda, gráfico y seguimiento del progreso.',
-      roadmap_classic_v12c: '20–28 de diciembre de 2026 — mejoras del juego clásico y del multijugador: ajustes, secuencias, salas y funcionamiento de los ejercicios.',
-      roadmap_classic_v12d: '29 de diciembre de 2026 — controles de seguridad de las salas y de los avisos de versión; se rechazan las conexiones con versiones incompatibles.',
-      roadmap_classic_v12e: 'Alcance de V1.2 — estas notas se refieren al juego clásico, sus modos y su seguridad. Las funciones diseñadas específicamente para personas ciegas o con baja visión se detallan por separado en V1.3.',
-      roadmap_access_v13a: '18–20 de diciembre de 2026 — integración y mejora del control por voz: reconocimiento de comandos, selección de elementos y navegación entre ventanas.',
-      roadmap_access_v13b: '21–23 de diciembre de 2026 — anuncios hablados de estadísticas, ajustes, resultados, jugadores y mensajes de las salas.',
-      roadmap_access_v13c: '26–27 de diciembre de 2026 — elección entre control por voz completo, ligero o desactivado; anuncios adaptados y respuestas sonoras.',
-      roadmap_access_v13d: '28–29 de diciembre de 2026 — mejora del acceso al micrófono, los comandos y los anuncios; controles de seguridad adicionales.',
-      roadmap_access_v13e: 'Audio — 1.384 archivos MP3 por idioma, es decir, 4.152 archivos en total en francés, inglés y español.',
       sec_preview: 'Vista previa de la aplicación',
       preview_desc: 'Algunas pantallas de S.E.E. en móvil',
       preview_cap1: 'Pantalla de inicio de S.E.E.',
@@ -1449,7 +1364,7 @@ footer .social { justify-content:center; width:100%; }
       feat_numbers: "Un ejercicio dedicado a los números, con secuencias y ajustes de sorteo aleatorio.",
       feat_totalmix: "Letras, palabras, números, formas y colores se mezclan al azar. Para las letras y las palabras, elección entre minúsculas y mayúsculas.",
       feat_totalmix_title: "Total MIX",
-      feat_defi: "Desafíos variados en torno a colores, formas, letras, palabras y números. Para las letras y las palabras, elección entre minúsculas y mayúsculas.",
+      feat_defi: "Elige entre dos ejercicios: Elementos (un mismo color para 3 elementos diferentes) o Colores (3 elementos idénticos con 3 colores diferentes).",
       feat_defi_title: "Modo Desafío",
       feat_mix_colors_shapes_title: "Colores y Formas",
       feat_mix_colors_shapes: "Mezcla de colores y formas geométricas para entrenar la discriminación visual combinada.",
